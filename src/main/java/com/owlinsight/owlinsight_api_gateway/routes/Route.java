@@ -1,5 +1,6 @@
 package com.owlinsight.owlinsight_api_gateway.routes;
 
+import com.owlinsight.owlinsight_api_gateway.filters.UserIdHeaderFilter;
 import org.springframework.cloud.gateway.server.mvc.handler.GatewayRouterFunctions;
 import org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions;
 import org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions;
@@ -13,7 +14,8 @@ public class Route {
     public RouterFunction<ServerResponse> englishLanguageSuggestionRouteService() {
         return GatewayRouterFunctions.route("english_language_service").
                 before(BeforeFilterFunctions.uri("http://localhost:8081")).
-                route(RequestPredicates.path("/api/suggestions"), HandlerFunctions.http()).build();
+                before(UserIdHeaderFilter.userIdFromToken()).
+                route(RequestPredicates.path("/api/analyses/**"), HandlerFunctions.http()).build();
     }
     @Bean
     public RouterFunction<ServerResponse> analysisProfileRouteService() {
