@@ -1,0 +1,11 @@
+.git
+.idea
+target
+*.iml
+src/test
+.env
+.env.*
+.claude
+.mcp.json
+docker
+volume-data
